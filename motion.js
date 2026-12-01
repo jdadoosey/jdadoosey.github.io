@@ -40,7 +40,7 @@
   var header = document.querySelector('.site-header');
   if (header) {
     var ticking = false;
-    var update = function () { header.classList.toggle('scrolled', window.scrollY > 40); ticking = false; };
+    var update = function () { var small = header.classList.contains('scrolled'); header.classList.toggle('scrolled', window.scrollY > (small ? 8 : 40)); ticking = false; };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
   }
